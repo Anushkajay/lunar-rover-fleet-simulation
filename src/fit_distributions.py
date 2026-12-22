@@ -31,7 +31,7 @@ rows = []
 for name, (dist, fixed) in candidates.items():
     p = dist.fit(data, **fixed)
     aic = 2 * (len(p) - len(fixed)) - 2 * dist.logpdf(data, *p).sum()
-    ks = stats.kstest(data, dist.name, args=p).statistic
+    ks = stats.kstest(data, lambda x: dist.cdf(x, *p)).statistic
     if name == "Normal":
         values = (p[0], p[1])
     elif name == "Lognormal":
